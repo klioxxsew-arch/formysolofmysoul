@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Do you lob me Teerak? 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+body, html { margin:0; padding:0; height:100%; font-family:Poppins,sans-serif; overflow:hidden; background:#ffe7ef; }
+button { cursor:pointer; user-select:none; transition:transform 0.1s; border:none; }
+
+/* SCREENS */
+.screen { position:fixed; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; transition: opacity 0.8s ease; }
+.hidden { opacity:0; pointer-events:none; }
+.visible { opacity:1; pointer-events:auto; }
+
+/* Z-INDEX */
+#homeScreen { z-index:1; }
+#confessionScreen { z-index:2; }
+
+/* HOME SCREEN */
+#homeScreen h1 { margin-bottom:30px; color:#ff4d94; font-family:Pacifico, cursive; font-size:clamp(24px,6vw,36px);}
+#btnContainer { position:relative; display:flex; flex-direction:column; align-items:center; gap:20px; }
+
+#yes, #no { display:flex; align-items:center; gap:8px; padding:10px 20px; min-width:140px; min-height:50px; border-radius:12px; font-weight:700; }
+#yes { background: linear-gradient(135deg,#ff4d94,#ff85b5); color: #fff; }
+#no { background:#fff; color:#ff4d94; border:2px solid #ffb6d9; position:absolute; }
+
+/* HEARTS HOME SCREEN */
+#heart-bg { position: fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.heart { position:absolute; font-size:20px; opacity:.7; animation:floatUp linear infinite; }
+@keyframes floatUp{ 0%{ transform:translateY(100vh) scale(1); opacity:0;} 10%{opacity:1;} 100%{transform:translateY(-50px) scale(1.2); opacity:0;} }
+
+/* CONFESSION SCREEN */
+#confessionScreen { display:flex; justify-content:center; align-items:center; background: radial-gradient(1200px 800px at 80% 20%, #ffe7ef, transparent 60%), radial-gradient(900px 600px at 20% 80%, #fffaf0, transparent 60%), linear-gradient(180deg, #fff, #fff0); }
+.wrap { min-height:100%; display:grid; place-items:center; padding:32px; }
+.card { width:min(720px,92vw); background: rgba(255,255,255,0.8); backdrop-filter:blur(10px); border-radius:24px; padding:28px 24px; position:relative; overflow:hidden; border:1px solid rgba(255,105,135,.25);}
+.badge { position:absolute; top:16px; right:16px; background:linear-gradient(135deg,#ff6b9f,#ff9ecb); color:#fff; padding:6px 12px; border-radius:999px; font-weight:600; font-size:12px; box-shadow:0 6px 18px rgba(255,105,135,.35);}
+h1 { margin:10px 0 8px; font-family:Pacifico,cursive; font-weight:400; font-size:clamp(28px,6vw,44px); color:#ff6b9f; text-shadow:0 2px 0 #fff8; }
+.subtitle{ margin:0 0 18px; opacity:.8; font-size:clamp(14px,2.8vw,16px);}
+.note{ background:#fff; border:2px dashed #ffd1e3; border-radius:16px; padding:18px; margin:14px 0 10px;}
+.type{ font-size:clamp(16px, 3.8vw, 20px); line-height:1.6; white-space:pre-wrap;}
+.reasons{ display:none; margin-top:8px; }
+.reasons li{ margin:8px 0; }
+.btns{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+.btn-primary{ background:linear-gradient(135deg,#ff6b9f,#ff9ecb); color:#fff; padding:12px 16px; border-radius:14px; font-weight:700; box-shadow:0 8px 20px rgba(255,105,135,.35);}
+.btn-soft{ background:#fff6fb; color:#ff6b9f; border:1px solid #ffd1e3; padding:12px 16px; border-radius:14px; font-weight:700; }
+.footer{ margin-top:16px; font-size:12px; opacity:.7; text-align:center; }
+.floaters{ position:absolute; inset:-20px; pointer-events:none; overflow:hidden; z-index:0; }
+.floater{ position:absolute; bottom:-40px; font-size:clamp(14px, 2.6vw, 22px); opacity:.8; animation:rise linear forwards; }
+@keyframes rise{ to{ transform:translateY(-120vh); opacity:0; } }
+
+/* NO GIF OVERLAY */
+#noOverlay { display:none; position:fixed; inset:0; background:#000; z-index:9999; justify-content:center; align-items:center; opacity:0; transition:opacity 0.8s; }
+#noOverlay img { width:100%; height:100%; object-fit:cover; opacity:1; transition: opacity 2s; }
+#boomText { position:absolute; color:#fff; font-size:clamp(24px,6vw,48px); font-family:Pacifico,cursive; text-align:center; opacity:0; transition:opacity 0.8s; }
+
+</style>
+</head>
+<body>
+
+<!-- HOME SCREEN -->
+<div id="homeScreen" class="screen visible">
+  <div id="heart-bg"></div>
+  <h1>Do you lob me Teerak? 🥺</h1>
+  <div id="btnContainer">
+    <button id="yes">
+      <img src="https://i.pinimg.com/originals/a4/62/4d/a4624d5a0839a2817eaabd1dec2c518c.gif" alt="Yes" style="width:24px; height:24px;">
+      <span>Yes</span>
+    </button>
+    <button id="no">
+      <img src="https://i.pinimg.com/originals/0e/57/42/0e57421af39e28ddb5a9db41ac6f9904.gif" alt="No" style="width:24px; height:24px;">
+      <span>No</span>
+    </button>
+  </div>
+</div>
+
+<!-- CONFESSION SCREEN -->
+<div id="confessionScreen" class="screen hidden">
+  <div class="wrap">
+    <div class="card">
+      <div class="floaters" id="floaters"></div>
+      <div class="badge">for my Sol ❤️</div>
+      <div class="content">
+        <h1>Little Love Confession To My Sol</h1>
+        <p class="subtitle">From me → to you. Always.</p>
+        <div class="note"><div class="type" id="type"></div></div>
+        <ul class="reasons" id="reasons">
+          <li>Your smile resets my entire day.</li>
+          <li>You make ordinary moments feel like tiny adventures.</li>
+          <li>I love the way you care of me, for dreams, for us.</li>
+          <li>Every version of the future I want has you in it.</li>
+        </ul>
+        <div class="btns">
+          <button class="btn-primary" id="btnReveal">Show me more 💘</button>
+          <button class="btn-soft" id="btnHug">Catch a hug 🤗</button>
+          <button class="btn-soft" id="btnKiss">Sneak a kiss 😚</button>
+        </div>
+        <p class="footer">P.S. You are my favorite notification and I'm trying my best to give you all love I have na teerak</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NO GIF OVERLAY -->
+<div id="noOverlay">
+  <img src="https://i.pinimg.com/originals/eb/67/69/eb6769562d9063b85a22e43d13a39c06.gif">
+  <div id="boomText">You don't love me so I go boom 💥</div>
+</div>
+
+<script>
+/* HEARTS ANIMATION */
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.textContent='❤️';
+  heart.style.left=Math.random()*window.innerWidth+'px';
+  const size=10+Math.random()*20;
+  heart.style.fontSize=size+'px';
+  heart.style.animationDuration=(4+Math.random()*3)+'s';
+  document.getElementById('heart-bg').appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,300);
+
+/* YES/NO BUTTONS */
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+const home = document.getElementById('homeScreen');
+const confession = document.getElementById('confessionScreen');
+const noOverlay = document.getElementById('noOverlay');
+const noGif = document.getElementById('noGif');
+const boomText = document.getElementById('boomText');
+
+/* PLACE NO BUTTON UNDER YES */
+let noX=0,noY=0;
+function setNoHome(){
+  const yesRect = yesBtn.getBoundingClientRect();
+  const containerRect = document.getElementById('btnContainer').getBoundingClientRect();
+  noX = yesRect.left - containerRect.left;
+  noY = yesRect.bottom - containerRect.top + 20;
+  noBtn.style.left=noX+'px';
+  noBtn.style.top=noY+'px';
+}
+setNoHome();
+window.addEventListener('resize', setNoHome);
+
+document.addEventListener('mousemove', e=>{
+  if(!home.classList.contains('visible')) return; // only active on home
+  const rect=noBtn.getBoundingClientRect();
+  const dx=e.clientX-(rect.left+rect.width/2);
+  const dy=e.clientY-(rect.top+rect.height/2);
+  const dist=Math.sqrt(dx*dx + dy*dy);
+  const safeDistance=150;
+  if(dist<safeDistance){
+    const angle=Math.atan2(dy,dx);
+    const moveDist=safeDistance + Math.random()*80;
+    noX=Math.min(window.innerWidth-rect.width, Math.max(0,noX-Math.cos(angle)*moveDist));
+    noY=Math.min(window.innerHeight-rect.height, Math.max(0,noY-Math.sin(angle)*moveDist));
+    noBtn.style.transition='transform 0.1s linear';
+    noBtn.style.transform=`translate(${noX-rect.left}px,${noY-rect.top}px)`;
+  }
+});
+
+/* YES BUTTON -> CONFESSION */
+yesBtn.addEventListener('click', ()=>{
+  home.classList.replace('visible','hidden');
+  noBtn.style.transform='none';
+  confession.classList.replace('hidden','visible');
+  confession.style.pointerEvents='auto';
+  startConfession();
+});
+
+/* NO BUTTON -> FULLSCREEN GIF */
+noBtn.addEventListener('click', ()=>{
+  if(!home.classList.contains('visible')) return;
+  noOverlay.style.display='flex';
+  noOverlay.style.opacity=1;
+  home.style.opacity=0;
+  home.style.pointerEvents='none';
+
+  setTimeout(()=>{ boomText.style.opacity=1; noGif.style.opacity=0; },5000);
+  setTimeout(()=>{ boomText.style.opacity=0; noOverlay.style.opacity=0; },8000);
+  setTimeout(()=>{ noOverlay.style.display='none'; home.style.opacity=1; home.style.pointerEvents='auto'; },9000);
+});
+
+/* CONFESSION SCRIPT */
+function startConfession(){
+  const lines=["I have a tiny secret...","Every time I think of home, I see your face.","I love you more than yesterday but less than tomorrow and I will love you forever and ever. 💖"];
+  const el=document.getElementById('type'); let li=0, ci=0;
+  function typeNext(){
+    if(li>=lines.length){ pulseButtons(); return; }
+    const line=lines[li];
+    if(ci<=line.length){ el.textContent=line.slice(0,ci++); setTimeout(typeNext,28+Math.random()*40);}
+    else{ el.textContent+='\n'; li++; ci=0; setTimeout(typeNext,480);}
+  }
+  typeNext();
+  function pulseButtons(){ document.querySelectorAll('#confessionScreen button').forEach(b=>{ b.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:500,iterations:2}); }); }
+
+  const pool=['❤','💕','💖','💗','💓','💞','💘'], floaters=document.getElementById('floaters');
+  function spawnHeart(char){ const s=document.createElement('div'); s.className='floater'; s.textContent=char||pool[Math.floor(Math.random()*pool.length)]; s.style.left=Math.random()*100+'vw'; s.style.animationDuration=(6+Math.random()*4)+'s'; s.style.filter=`hue-rotate(${Math.floor(Math.random()*16)}deg)`; floaters.appendChild(s); setTimeout(()=>s.remove(),11000);}
+  setInterval(()=>spawnHeart(),1200);
+
+  const btnReveal=document.getElementById('btnReveal'), reasons=document.getElementById('reasons'), bonus=["You’re my safe place and my wildest dream.","You make me want to be kinder, braver, sillier.","Your laugh is my favorite sound.","You are the best I could've had.","I love the way you make me smile and laugh.","You turn moments into memories."];
+  btnReveal.addEventListener('click',()=>{
+    if(reasons.style.display!=='block'){ reasons.style.display='block'; btnReveal.textContent='Even more please ✨'; burstHearts(24); }
+    else{ addReason(); burstHearts(16); }
+  });
+  function addReason(){ const li=document.createElement('li'); li.textContent=bonus[Math.floor(Math.random()*bonus.length)]; reasons.appendChild(li); }
+
+  document.getElementById('btnHug').addEventListener('click',()=>{ toast('One super-squeeze incoming 🤗'); burstHearts(14,'💞'); });
+  document.getElementById('btnKiss').addEventListener('click',()=>{ toast('Muah! 😘'); burstHearts(14,'😘'); });
+  function burstHearts(n=18,char){ for(let i=0;i<n;i++) setTimeout(()=>spawnHeart(char), i*40);}
+  function toast(text){ const t=document.createElement('div'); t.textContent=text; Object.assign(t.style,{ position:'fixed', left:'50%', top:'16px', transform:'translateX(-50%)', background:'linear-gradient(135deg,#ff6b9f,#ff9ecb)', color:'#fff', padding:'10px 14px', borderRadius:'999px', fontWeight:'700', letterSpacing:'.3px', boxShadow:'0 10px 20px rgba(255,105,135,.35)', zIndex:9999 }); document.body.appendChild(t); t.animate([{opacity:0, transform:'translate(-50%,-6px)'},{opacity:1, transform:'translate(-50%,0)'},{opacity:1},{opacity:0, transform:'translate(-50%,-6px)'}],{duration:1800,easing:'ease'}).onfinish=()=>t.remove(); }
+}
+</script>
+</body>
+</html>
